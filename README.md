@@ -1,4 +1,23 @@
-# CloudSpawnControl
+<p align="center">
+  <img src=".github/assets/cloudxmc.png" width="112" alt="CloudXmc">
+</p>
+
+<h1 align="center">CloudSpawnControl</h1>
+
+<p align="center"><strong>面向特定 Shiroha 构建的区域刷怪、AI 间隔与数量控制。</strong></p>
+
+<p align="center">
+  <img src=".github/assets/cloudxmc-project.svg" alt="服务端插件">
+  <img src=".github/assets/cloudxmc-status.svg" alt="源码迁移">
+</p>
+
+<p align="center">
+  <a href="https://github.com/CloudXmc">组织首页</a> ·
+  <a href="docs/organization/MIGRATION.md">来源与整理记录</a> ·
+  <a href="docs/organization/CONTRIBUTING.zh-CN.md">参与贡献</a>
+</p>
+
+---
 
 为本地已核验的 Shiroha 26.3（54e3c14）编写的 Leaves Mixin 插件，Java 25。
 编译工具链和服务端运行环境为 Java 25；插件自身字节码采用引导服务支持的 Java 21 等级。
@@ -100,4 +119,3 @@ AI 降频只降低 AI 调用，不跳过整个实体 tick，因此不会宣称�
 核心已经通过运行时引导提供 MiniMessage、Mixin 和 MixinExtras，不重复下载/嵌入；缺少核心能力时给中文错误并停用。Vault、PlaceholderAPI 只预留 IntegrationHook 扩展契约与软依赖，没有经济或占位符功能。
 
 验证范围与限制见 docs/REVIEW.md 和 docs/VALIDATION.md。静态检查与本地隔离服测试不能代表生产服所有插件组合或真实负载。
-
