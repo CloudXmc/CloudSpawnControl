@@ -1,0 +1,30 @@
+ - CloudSpawnControl (0.1.8), RegionProbe (1.1.0)
+[18:10:11] [Server thread/INFO]: [io.papermc.paper.threadedregions.TickRegions] Initialised EDF Folia scheduler with initial 2 target thread(s)
+[18:10:12] [Server thread/INFO]: [CloudSpawnControl] Loading server plugin CloudSpawnControl v0.1.8
+[18:10:13] [Server thread/INFO]: [CloudSpawnControl] Enabling CloudSpawnControl v0.1.8
+[18:10:13] [Server thread/INFO]: CloudSpawnControl » 已启用；自然生成、AI 和 remove 均按 Folia 区域执行。
+[18:10:15] [Folia Region Scheduler Thread #1/INFO]: [RegionProbe] PROBE_SPECIES chunk=128 zombieAllowed=true skeletonAllowed=true expectedZombie=true
+[18:10:15] [Folia Region Scheduler Thread #0/INFO]: [RegionProbe] PROBE_SPECIES chunk=0 zombieAllowed=false skeletonAllowed=true expectedZombie=false
+[18:10:15] [Folia Region Scheduler Thread #0/INFO]: [RegionProbe] PROBE_SETUP chunk=0 region=1576924648 natural=5 monsterAllowed=true expected=true
+[18:10:15] [Folia Region Scheduler Thread #1/INFO]: [RegionProbe] PROBE_INCREMENT chunk=128 zombieAllowed=false skeletonAllowed=true
+[18:10:15] [Folia Region Scheduler Thread #1/INFO]: [RegionProbe] PROBE_SETUP chunk=128 region=1128472574 natural=2 monsterAllowed=true expected=true
+[18:10:20] [Folia Region Scheduler Thread #1/INFO]: [RegionProbe] PROBE_RESULT chunk=0 remaining=3 expected=3 namedAlive=true aiTicks=24 hooks=7
+[18:10:20] [Folia Region Scheduler Thread #0/INFO]: [RegionProbe] PROBE_RESULT chunk=128 remaining=3 expected=3 namedAlive=true aiTicks=24 hooks=7
+[18:10:39] [Folia Region Scheduler Thread #0/INFO]: [RegionProbe] PROBE_AUDIT chunk=128 monsterAllowed=true zombieAllowed=false skeletonAllowed=true revision=1 goalTicks=116
+[18:10:39] [Folia Region Scheduler Thread #1/INFO]: [RegionProbe] PROBE_AUDIT chunk=0 monsterAllowed=true zombieAllowed=false skeletonAllowed=true revision=1 goalTicks=117
+[18:10:40] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » 正在异步读取配置……
+[18:10:40] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » 配置已发布，版本 2；各 Folia 区域会读取新参数。
+[18:10:50] [Folia Region Scheduler Thread #1/INFO]: [RegionProbe] PROBE_AUDIT chunk=0 monsterAllowed=true zombieAllowed=false skeletonAllowed=true revision=2 goalTicks=173
+[18:10:50] [Folia Region Scheduler Thread #0/INFO]: [RegionProbe] PROBE_AUDIT chunk=128 monsterAllowed=true zombieAllowed=false skeletonAllowed=true revision=2 goalTicks=172
+[18:10:51] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » 正在异步读取配置……
+[18:10:51] [Folia Region Scheduler Thread #0/INFO]: CloudSpawnControl » 配置已发布，版本 3；各 Folia 区域会读取新参数。
+[18:11:01] [Folia Region Scheduler Thread #1/INFO]: [RegionProbe] PROBE_AUDIT chunk=0 monsterAllowed=true zombieAllowed=true skeletonAllowed=true revision=3 goalTicks=229
+[18:11:01] [Folia Region Scheduler Thread #0/INFO]: [RegionProbe] PROBE_AUDIT chunk=128 monsterAllowed=true zombieAllowed=true skeletonAllowed=true revision=3 goalTicks=228
+[18:11:03] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » 正在异步读取配置……
+[18:11:03] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » 配置重载失败，保留原配置：defaults.entities.minecraft:zombie.natural-limit 需要 -1..1000000 的整数
+[18:11:22] [Folia Region Scheduler Thread #1/INFO]: [RegionProbe] PROBE_AUDIT chunk=128 monsterAllowed=true zombieAllowed=true skeletonAllowed=true revision=3 goalTicks=333
+[18:11:22] [Folia Region Scheduler Thread #0/INFO]: [RegionProbe] PROBE_AUDIT chunk=0 monsterAllowed=true zombieAllowed=true skeletonAllowed=true revision=3 goalTicks=334
+[18:11:23] [Region shutdown thread/INFO]: [RegionShutdownThread] Scheduler halted
+[18:11:23] [Region shutdown thread/INFO]: [CloudSpawnControl] Disabling CloudSpawnControl v0.1.8
+[18:11:23] [Region shutdown thread/INFO]: CloudSpawnControl » 已停止任务并清空参数覆盖；注入代码随服务端退出卸载。
+[18:11:23] [Region shutdown thread/INFO]: [RegionShutdownThread] Saved all worlds

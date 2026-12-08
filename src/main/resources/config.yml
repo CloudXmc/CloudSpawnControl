@@ -1,0 +1,662 @@
+# CloudSpawnControl：适用于已经核验的 Shiroha 26.3；所有数量均以实际 Folia 区域为单位。
+# 修改后执行 /cloudspawn reload。首次安装或更新插件 Jar 需要重启。
+# 总开关：true 启用参数覆盖，false 保留核心行为并停止本插件 AI 降频与清理。
+enabled: true
+
+# 默认策略：分别应用到每一个正在运行的 Folia 区域，并非全服共享一个数量池。
+defaults:
+  # 自然生成分类：具体数值预填匹配核心默认 bukkit.yml 的分类上限和生成尝试间隔。
+  # 注意：Bukkit 分类上限会由核心按参与生成的区块/玩家计算，插件 limit 是固定的每区域额外门槛。
+  # 为保持原有行为，limit-enabled 与 interval-enabled 默认 false；填写的数字此时不参与限制。
+  # 要使用本插件数值，将对应开关设为 true；原 Bukkit/Paper 条件仍生效。
+  # limit：0..1000000 只/区域；0 禁止该分类继续普通自然生成，不移除现有实体。
+  # interval：0..72000 tick；0 停止该分类，越大越慢；与核心间隔取较慢者。
+  # limit-enabled、interval-enabled：布尔值；false 保留核心对应行为，true 使用此处数字。
+  # 分类计数遵循核心 SpawnState 的持久化、生成原因和已加载区块规则。
+  spawning:
+    monster:
+      limit-enabled: false
+      limit: 70
+      interval-enabled: false
+      interval: 1
+    creature:
+      limit-enabled: false
+      limit: 10
+      interval-enabled: false
+      interval: 400
+    ambient:
+      limit-enabled: false
+      limit: 15
+      interval-enabled: false
+      interval: 1
+    water_creature:
+      limit-enabled: false
+      limit: 5
+      interval-enabled: false
+      interval: 1
+    water_ambient:
+      limit-enabled: false
+      limit: 20
+      interval-enabled: false
+      interval: 1
+    underground_water_creature:
+      limit-enabled: false
+      limit: 5
+      interval-enabled: false
+      interval: 1
+    axolotls:
+      limit-enabled: false
+      limit: 5
+      interval-enabled: false
+      interval: 1
+
+  # 生物类型：逐项列出目标核心全部 92 种非玩家 LivingEntity 类型，各自独立配置。
+  # natural-limit-enabled：布尔值；false 保留原有生成规则，true 才启用下方该类型区域上限。
+  # natural-limit：0..1000000 只/区域；0 禁止该类型继续普通自然生成，不移除现有实体。
+  # 原版没有逐类型的 Folia 区域固定上限；下方预填所属分类默认数作为调参参考，不是原版单类型上限。
+  # MISC 类型预填 0；本插件不会赋予它们普通自然生成能力；此参考值默认不生效。
+  # 只限制 NaturalSpawner 普通自然生成；不拦截袭击、巡逻、幻翼等专用生成器或新地形初始生成。
+  # ai-interval：1..1200 tick；1 保持原有 AI 更新频率，没有 Mob AI 的类型不受影响。
+  # remove 保持原语义：-1 禁用，0 清理全部合格者，1..1000000 为每区域该类型总量阈值。
+  # remove 统计各种来源的同类型生物，需开启 cleanup；受保护者计数但不移除，玩家始终保护。
+  # 每个具体类型均可独立设置；世界覆盖中启用自然生成上限时请同时填写开关 true 和数量。
+  # "*" 是未配置类型/省略字段的回退，不能覆盖具体类型已明确填写的值。
+  entities:
+    # 回退默认不限制自然生成、AI 原速、不自动移除；数量 70 仅为待启用参考值。
+    "*":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 悦灵
+    "minecraft:allay":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 犰狳
+    "minecraft:armadillo":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 盔甲架（没有 Mob AI，不自然生成）
+    "minecraft:armor_stand":
+      natural-limit-enabled: false
+      natural-limit: 0
+      ai-interval: 1
+      remove: -1
+    # 美西螈
+    "minecraft:axolotl":
+      natural-limit-enabled: false
+      natural-limit: 5
+      ai-interval: 1
+      remove: -1
+    # 蝙蝠
+    "minecraft:bat":
+      natural-limit-enabled: false
+      natural-limit: 15
+      ai-interval: 1
+      remove: -1
+    # 蜜蜂
+    "minecraft:bee":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 烈焰人
+    "minecraft:blaze":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 沼骸
+    "minecraft:bogged":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 旋风人
+    "minecraft:breeze":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 骆驼
+    "minecraft:camel":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 核心生物类型 camel_husk
+    "minecraft:camel_husk":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 猫
+    "minecraft:cat":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 洞穴蜘蛛
+    "minecraft:cave_spider":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 鸡
+    "minecraft:chicken":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 鳕鱼
+    "minecraft:cod":
+      natural-limit-enabled: false
+      natural-limit: 20
+      ai-interval: 1
+      remove: -1
+    # 铜傀儡
+    "minecraft:copper_golem":
+      natural-limit-enabled: false
+      natural-limit: 0
+      ai-interval: 1
+      remove: -1
+    # 牛
+    "minecraft:cow":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 嘎枝
+    "minecraft:creaking":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 苦力怕
+    "minecraft:creeper":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 海豚
+    "minecraft:dolphin":
+      natural-limit-enabled: false
+      natural-limit: 5
+      ai-interval: 1
+      remove: -1
+    # 驴
+    "minecraft:donkey":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 溺尸
+    "minecraft:drowned":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 远古守卫者
+    "minecraft:elder_guardian":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 末影龙
+    "minecraft:ender_dragon":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 末影人
+    "minecraft:enderman":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 末影螨
+    "minecraft:endermite":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 唤魔者
+    "minecraft:evoker":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 狐狸
+    "minecraft:fox":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 青蛙
+    "minecraft:frog":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 恶魂
+    "minecraft:ghast":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 巨人
+    "minecraft:giant":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 发光鱿鱼
+    "minecraft:glow_squid":
+      natural-limit-enabled: false
+      natural-limit: 5
+      ai-interval: 1
+      remove: -1
+    # 山羊
+    "minecraft:goat":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 守卫者
+    "minecraft:guardian":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 快乐恶魂
+    "minecraft:happy_ghast":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 疣猪兽
+    "minecraft:hoglin":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 马
+    "minecraft:horse":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 尸壳
+    "minecraft:husk":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 幻术师
+    "minecraft:illusioner":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 铁傀儡
+    "minecraft:iron_golem":
+      natural-limit-enabled: false
+      natural-limit: 0
+      ai-interval: 1
+      remove: -1
+    # 羊驼
+    "minecraft:llama":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 岩浆怪
+    "minecraft:magma_cube":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 假人（没有 Mob AI，不自然生成）
+    "minecraft:mannequin":
+      natural-limit-enabled: false
+      natural-limit: 0
+      ai-interval: 1
+      remove: -1
+    # 哞菇
+    "minecraft:mooshroom":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 骡
+    "minecraft:mule":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 核心生物类型 nautilus
+    "minecraft:nautilus":
+      natural-limit-enabled: false
+      natural-limit: 5
+      ai-interval: 1
+      remove: -1
+    # 豹猫
+    "minecraft:ocelot":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 熊猫
+    "minecraft:panda":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 核心生物类型 parched
+    "minecraft:parched":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 鹦鹉
+    "minecraft:parrot":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 幻翼（专用生成器不由 natural-limit 拦截）
+    "minecraft:phantom":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 猪
+    "minecraft:pig":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 猪灵
+    "minecraft:piglin":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 猪灵蛮兵
+    "minecraft:piglin_brute":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 掠夺者
+    "minecraft:pillager":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 北极熊
+    "minecraft:polar_bear":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 河豚
+    "minecraft:pufferfish":
+      natural-limit-enabled: false
+      natural-limit: 20
+      ai-interval: 1
+      remove: -1
+    # 兔子
+    "minecraft:rabbit":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 劫掠兽
+    "minecraft:ravager":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 鲑鱼
+    "minecraft:salmon":
+      natural-limit-enabled: false
+      natural-limit: 20
+      ai-interval: 1
+      remove: -1
+    # 绵羊
+    "minecraft:sheep":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 潜影贝
+    "minecraft:shulker":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 蠹虫
+    "minecraft:silverfish":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 骷髅
+    "minecraft:skeleton":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 骷髅马
+    "minecraft:skeleton_horse":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 史莱姆
+    "minecraft:slime":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 嗅探兽
+    "minecraft:sniffer":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 雪傀儡
+    "minecraft:snow_golem":
+      natural-limit-enabled: false
+      natural-limit: 0
+      ai-interval: 1
+      remove: -1
+    # 蜘蛛
+    "minecraft:spider":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 鱿鱼
+    "minecraft:squid":
+      natural-limit-enabled: false
+      natural-limit: 5
+      ai-interval: 1
+      remove: -1
+    # 流浪者
+    "minecraft:stray":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 炽足兽
+    "minecraft:strider":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 核心生物类型 sulfur_cube
+    "minecraft:sulfur_cube":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 蝌蚪
+    "minecraft:tadpole":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 行商羊驼
+    "minecraft:trader_llama":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 热带鱼
+    "minecraft:tropical_fish":
+      natural-limit-enabled: false
+      natural-limit: 20
+      ai-interval: 1
+      remove: -1
+    # 海龟
+    "minecraft:turtle":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 恼鬼
+    "minecraft:vex":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 村民
+    "minecraft:villager":
+      natural-limit-enabled: false
+      natural-limit: 0
+      ai-interval: 1
+      remove: -1
+    # 卫道士
+    "minecraft:vindicator":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 流浪商人
+    "minecraft:wandering_trader":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 监守者
+    "minecraft:warden":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 女巫
+    "minecraft:witch":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 凋灵
+    "minecraft:wither":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 凋灵骷髅
+    "minecraft:wither_skeleton":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 狼
+    "minecraft:wolf":
+      natural-limit-enabled: false
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+    # 僵尸疣猪兽
+    "minecraft:zoglin":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 僵尸
+    "minecraft:zombie":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 僵尸马
+    "minecraft:zombie_horse":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 核心生物类型 zombie_nautilus
+    "minecraft:zombie_nautilus":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 僵尸村民
+    "minecraft:zombie_villager":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+    # 僵尸猪灵
+    "minecraft:zombified_piglin":
+      natural-limit-enabled: false
+      natural-limit: 70
+      ai-interval: 1
+      remove: -1
+
+# 可按世界覆盖默认策略，但统计单位依然是该世界中的每个 Folia 区域。
+# 世界名大小写须与运行服一致；仅允许最多 256 个世界配置。
+# spawning 分类条目中未填写的字段继承 defaults 对应字段。
+# entities 的合并顺序：默认 "*" → 默认具体类型 → 世界 "*" → 世界具体类型。
+worlds: {}
+# 示例（编辑时合并到已有 worlds 节点）：
+# worlds:
+#   world_nether:
+#     spawning:
+#       monster:
+#         limit-enabled: true
+#         limit: 40
+#         interval-enabled: true
+#         interval: 2
+#     entities:
+#       "minecraft:zombified_piglin":
+#         natural-limit-enabled: true
+#         natural-limit: 60
+#         ai-interval: 3
+#         remove: 150
+
+# 超量清理：仅在实体所属区域线程执行，每次扫描不等待其他区域。
+cleanup:
+  # 总开关：true 才执行 remove；默认 false，AI 与自然生成配置不依赖此开关。
+  enabled: false
+  # 检查间隔：20..72000 个当前区域 tick，默认 100（区域 20 TPS 时约 5 秒）。
+  check-interval-ticks: 100
+  # 每区域每次最多移除 1..4096 只；超额量较大时分多次处理。
+  max-removals-per-pass: 32
+  # 最小年龄：0..72000 tick；避免刚生成的生物立即被移除，默认 200；不是在区域内的停留时间。
+  minimum-age-ticks: 200
+  # 以下均为布尔值；true 保护相应实体。受保护者仍计入总数，可能使总数高于阈值。
+  protect-named: true
+  protect-tamed: true
+  protect-persistent: true
+  protect-bosses: true
+  protect-vehicles: true
+  # 玩家永久保护；拴绳生物永久保护。remove 直接移除，不触发正常击杀掉落。
+

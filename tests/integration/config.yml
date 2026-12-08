@@ -1,0 +1,39 @@
+# 仅用于独立测试服，切勿覆盖生产配置。
+enabled: true
+defaults:
+  spawning:
+    monster:
+      # 不限制整个怪物分类，只测试逐类型自然生成上限。
+      limit: -1
+      # 尝试间隔 1 tick；核心更慢时仍遵从核心。
+      interval: 1
+  entities:
+    "minecraft:zombie":
+      # 每区域只允许自然生成计数小于 2 的僵尸继续刷新。
+      natural-limit: 2
+      # 测试每 4 tick 更新 AI；允许范围 1..1200。
+      ai-interval: 4
+      # 每区域僵尸阈值 3；允许 -1 或 0..1000000。
+      remove: 3
+    "minecraft:skeleton":
+      # 同属怪物但使用独立数量池，允许在僵尸满额时继续刷新。
+      natural-limit: 10
+      ai-interval: 1
+      remove: -1
+worlds: {}
+cleanup:
+  # 测试开启超量移除。
+  enabled: true
+  # 每 20 个区域 tick 检查。
+  check-interval-ticks: 20
+  # 每区域每次只删除一只，验证预算和渐进收敛。
+  max-removals-per-pass: 1
+  # 测试新生成生物，无年龄保护。
+  minimum-age-ticks: 0
+  # 命名保护必须保留；其他项为测试场景显式设定。
+  protect-named: true
+  protect-tamed: true
+  protect-persistent: false
+  protect-bosses: true
+  protect-vehicles: true
+

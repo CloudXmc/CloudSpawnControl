@@ -1,0 +1,21 @@
+{
+  "name": "CloudSpawnControl",
+  "version": "${version}",
+  "main": "com.cloudxmc.spawncontrol.CloudSpawnControlPlugin",
+  "api-version": "26.3",
+  "folia-supported": true,
+  "authors": ["xWtree"],
+  "website": "https://github.com/CloudXmc",
+  "permissions": {"cloudspawn.admin": {"description": "管理区域生物策略", "default": "op"}},
+  "dependencies": {"server": {
+    "Vault": {"required": false, "load": "BEFORE", "join-classpath": false},
+    "PlaceholderAPI": {"required": false, "load": "BEFORE", "join-classpath": false}
+  }},
+  "features": {"optional": ["mixin"]},
+  "mixin": {
+    "package-name": "com.cloudxmc.spawncontrol.injected",
+    "packageName": "com.cloudxmc.spawncontrol.injected",
+    "mixins": ["cloudspawn.mixins.json"]
+  }
+}
+

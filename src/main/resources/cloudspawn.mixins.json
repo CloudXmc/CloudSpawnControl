@@ -1,0 +1,10 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "target": "@env(PREINIT)",
+  "package": "com.cloudxmc.spawncontrol.injected.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["NaturalSpawnerMixin", "SpawnStateMixin", "MobAiMixin", "RegionDataMixin"],
+  "injectors": {"defaultRequire": 1}
+}
+

@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "target": "@env(PREINIT)",
+  "minVersion": "0.8.7",
+  "package": "com.cloudxmc.spawncontrol.probe.injected",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["SpawnStateProbeAccess"],
+  "injectors": {"defaultRequire": 1}
+}

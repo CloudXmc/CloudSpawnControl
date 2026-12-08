@@ -1,0 +1,78 @@
+ - CloudSpawnControl (0.1.6)
+[17:10:53] [Server thread/INFO]: [io.papermc.paper.threadedregions.TickRegions] Initialised EDF Folia scheduler with initial 2 target thread(s)
+[17:10:54] [Server thread/INFO]: [CloudSpawnControl] Loading server plugin CloudSpawnControl v0.1.6
+[17:10:55] [Server thread/INFO]: [CloudSpawnControl] Enabling CloudSpawnControl v0.1.6
+[17:10:55] [Server thread/INFO]: CloudSpawnControl » 已启用；自然生成、AI 和 remove 均按 Folia 区域执行。
+[17:10:57] [Folia Region Scheduler Thread #1/INFO]: [RegionProbe] PROBE_SETUP chunk=128 region=1014026637 natural=1 monsterAllowed=true expected=true
+[17:10:57] [Folia Region Scheduler Thread #0/INFO]: [RegionProbe] PROBE_SETUP chunk=0 region=322919042 natural=5 monsterAllowed=false expected=false
+[17:11:02] [Folia Region Scheduler Thread #1/INFO]: [RegionProbe] PROBE_RESULT chunk=128 remaining=2 expected=2 namedAlive=true aiTicks=24 hooks=7
+[17:11:02] [Folia Region Scheduler Thread #0/INFO]: [RegionProbe] PROBE_RESULT chunk=0 remaining=3 expected=3 namedAlive=true aiTicks=24 hooks=7
+[17:11:32] [Folia Region Scheduler Thread #0/INFO]: [RegionProbe] PROBE_AUDIT chunk=0 monsterAllowed=false revision=1 goalTicks=175
+[17:11:32] [Folia Region Scheduler Thread #1/INFO]: [RegionProbe] PROBE_AUDIT chunk=128 monsterAllowed=true revision=1 goalTicks=175
+[17:11:33] [Folia Region Scheduler Thread #0/INFO]: CloudSpawnControl » 正在异步读取配置……
+[17:11:34] [Folia Region Scheduler Thread #0/INFO]: CloudSpawnControl » 配置已发布，版本 2；各 Folia 区域会读取新参数。
+[17:11:35] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » 世界策略 test_world | enabled=true | revision=2 | hooks=7
+[17:11:35] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » ambient：区域自然生成上限=-1，尝试间隔=-1
+[17:11:35] [Folia Region Scheduler Thread #0/INFO]: [RegionProbe] PROBE_AUDIT chunk=0 monsterAllowed=false revision=2 goalTicks=203
+[17:11:35] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » axolotls：区域自然生成上限=-1，尝试间隔=-1
+[17:11:35] [Folia Region Scheduler Thread #0/INFO]: [RegionProbe] PROBE_AUDIT chunk=128 monsterAllowed=false revision=2 goalTicks=203
+[17:11:35] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » creature：区域自然生成上限=-1，尝试间隔=-1
+[17:11:35] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » monster：区域自然生成上限=0，尝试间隔=1
+[17:11:35] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » underground_water_creature：区域自然生成上限=-1，尝试间隔=-1
+[17:11:35] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » water_ambient：区域自然生成上限=-1，尝试间隔=-1
+[17:11:35] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » water_creature：区域自然生成上限=-1，尝试间隔=-1
+[17:11:35] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » *：AI 间隔=1，区域移除阈值=-1
+[17:11:35] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » minecraft:zombie：AI 间隔=1，区域移除阈值=-1
+[17:11:35] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » 区域清理 enabled=true，检查间隔=20 tick，每次最多移除 1 只。
+[17:12:29] [Folia Region Scheduler Thread #0/INFO]: CloudSpawnControl » 正在异步读取配置……
+[17:12:29] [Folia Region Scheduler Thread #1/INFO]: [RegionProbe] PROBE_AUDIT chunk=0 monsterAllowed=false revision=2 goalTicks=1294
+[17:12:29] [Folia Region Scheduler Thread #0/INFO]: [RegionProbe] PROBE_AUDIT chunk=128 monsterAllowed=false revision=2 goalTicks=1294
+[17:12:29] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » 配置重载失败，保留原配置：defaults.spawning.monster.limit 需要 -1..1000000 的整数
+[17:12:30] [Folia Region Scheduler Thread #0/INFO]: CloudSpawnControl » 正在异步读取配置……
+[17:12:31] [Folia Region Scheduler Thread #1/INFO]: CloudSpawnControl » 配置已发布，版本 3；各 Folia 区域会读取新参数。
+[17:12:32] [Folia Region Scheduler Thread #1/INFO]: [RegionProbe] PROBE_AUDIT chunk=128 monsterAllowed=true revision=3 goalTicks=1344
+[17:12:32] [Folia Region Scheduler Thread #0/INFO]: [RegionProbe] PROBE_AUDIT chunk=0 monsterAllowed=true revision=3 goalTicks=1344
+[17:13:03] [Region shutdown thread/INFO]: [RegionShutdownThread] Scheduler halted
+[17:13:03] [Region shutdown thread/INFO]: [CloudSpawnControl] Disabling CloudSpawnControl v0.1.6
+[17:13:03] [Region shutdown thread/INFO]: CloudSpawnControl » 已停止任务并清空参数覆盖；注入代码随服务端退出卸载。
+[17:13:03] [Region shutdown thread/INFO]: [RegionShutdownThread] Saved all worlds
+
+Core configuration SHA256 before reload:
+[
+  {
+    "File": "bukkit.yml",
+    "Hash": "A72396BBD1B69636B63F990995ED1CE31DF7183AF275868B4D638071FD4C866A"
+  },
+  {
+    "File": "spigot.yml",
+    "Hash": "63E2F9DD115F14972CCEB41B0E356F27805710C57E152F33962CB1EE02BF5516"
+  },
+  {
+    "File": "config\\paper-global.yml",
+    "Hash": "2A9BA1CDD191E9D665B6C0835E5EB3C6EBA14B3F8E014FFC0C25D816BC563734"
+  },
+  {
+    "File": "config\\paper-world-defaults.yml",
+    "Hash": "89DBB120CD9A1BFB74732510B57C5CDBB39692E6DE8E9C62E903B4E8A95A6F51"
+  }
+]
+
+Core configuration comparison after reload:
+[
+  {
+    "File": "bukkit.yml",
+    "Unchanged": true
+  },
+  {
+    "File": "spigot.yml",
+    "Unchanged": true
+  },
+  {
+    "File": "config\\paper-global.yml",
+    "Unchanged": true
+  },
+  {
+    "File": "config\\paper-world-defaults.yml",
+    "Unchanged": true
+  }
+]

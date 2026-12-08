@@ -1,0 +1,30 @@
+# 所有玩家/控制台提示集中配置；使用 MiniMessage，支持 RGB 与多色渐变。
+# 字段值为字符串；可用占位符在各项旁说明。建议保留权限与错误提示。
+prefix: "<gradient:#65d6ff:#a78bfa>CloudSpawnControl</gradient> <gray>» </gray>"
+# 指令列表中的纯文本简介，不使用占位符。
+command-description: "重载并查询 Folia 区域生物策略"
+# 无占位符：权限不足或参数不正确时显示。
+no-permission: "<red>你没有使用该指令的权限。</red>"
+usage: "<yellow>/cloudspawn reload | status [世界名] | help</yellow>"
+loading: "<gray>正在异步读取配置……</gray>"
+busy: "<yellow>已有配置重载正在进行，请稍后重试。</yellow>"
+# revision：成功发布的配置版本序号。
+reloaded: "<green>配置已发布，版本 <revision>；各 Folia 区域会读取新参数。</green>"
+# reason：简短错误原因；失败时保留旧配置。
+reload-failed: "<red>配置重载失败，保留原配置：<reason></red>"
+# world：查看的世界策略；enabled：总开关；revision：配置序号；hooks：已加载注入标记。
+status: "<aqua>世界策略 <world></aqua> <gray>| enabled=<enabled> | revision=<revision> | hooks=<hooks></gray>"
+# category、limit、interval：自然生成分类及每区域数量上限、tick 间隔；-1 为保留核心。
+spawn-rule: "<gray><category>：区域自然生成上限=<limit>，尝试间隔=<interval></gray>"
+# type、natural_limit、interval、remove：生物类型及区域自然生成上限、AI 间隔、区域移除阈值。
+entity-rule: "<gray><type>：区域自然生成上限=<natural_limit>，AI 间隔=<interval>，区域移除阈值=<remove></gray>"
+# enabled、interval、budget：清理开关、检查间隔、每次每区域删除预算。
+cleanup-status: "<gray>区域清理 enabled=<enabled>，检查间隔=<interval> tick，每次最多移除 <budget> 只。</gray>"
+# 无占位符：启动/停用日志以及缺少核心能力的说明。
+started: "<green>已启用；自然生成、AI 和 remove 均按 Folia 区域执行。</green>"
+stopped: "<gray>已停止任务并清空参数覆盖；注入代码随服务端退出卸载。</gray>"
+unsupported: "<red>需要 Shiroha 26.3 与 Leavesclip Mixin。请启用 -Dleavesclip.enable.mixin=true 并重启。</red>"
+dependency-missing: "<red>缺少核心提供的 MiniMessage 或 Mixin 支持，插件已停用；请使用匹配的完整核心。</red>"
+# reason：启动失败原因，不输出完整堆栈。
+startup-failed: "<red>插件启动失败：<reason></red>"
+

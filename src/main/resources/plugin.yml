@@ -1,0 +1,23 @@
+# 标准 Bukkit 描述；Shiroha 中由 leaves-plugin.json 优先发现 Mixin 功能。
+# 标识和入口固定；版本由构建更新。
+name: CloudSpawnControl
+version: '${version}'
+main: com.cloudxmc.spawncontrol.CloudSpawnControlPlugin
+api-version: '26.3'
+folia-supported: true
+author: xWtree
+website: https://github.com/CloudXmc
+description: '按 Folia 区域控制自然生成、AI 更新与超量生物移除'
+# 可选兼容入口；本插件不依赖经济或占位符才能工作。
+softdepend: [Vault, PlaceholderAPI]
+# 指令执行与补全分别实现；权限默认仅 OP。
+commands:
+  cloudspawn:
+    description: '重载并查询区域生物策略'
+    usage: '/cloudspawn reload | status [世界名] | help'
+    permission: cloudspawn.admin
+permissions:
+  cloudspawn.admin:
+    description: '管理区域生物策略'
+    default: op
+
